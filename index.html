@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Cantinho - M + J</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="welivro.png">
+
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+</head>
+
+<body>
+
+
+<div id="opening">
+
+<div class="opening-bg">
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+</div>
+
+<div class="opening-content">
+
+<h3>M + J</h3>
+<h1>NOSSO CANTO!</h1>
+
+<div class="line"></div>
+
+<div class="contador-grande">
+
+<div>
+<span id="dias">00</span>
+<p>Dias</p>
+</div>
+
+<div>
+<span id="horas">00</span>
+<p>Horas</p>
+</div>
+
+<div>
+<span id="minutos">00</span>
+<p>Minutos</p>
+</div>
+
+<div>
+<span id="segundos">00</span>
+<p>Segundos</p>
+</div>
+
+</div>
+
+<div class="login-box">
+
+<input type="text" id="usuario" placeholder="Usuario">
+<input type="password" id="senha" placeholder="Senha">
+
+<button onclick="login()">Entre</button>
+
+<p id="statusLogin"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SITE -->
+<div id="site">
+
+<nav>
+
+<h2>M + J </h2>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<ul id="menu">
+<li onclick="mostrar('inicio')">Início</li>
+<li onclick="mostrar('textos')">Textos</li>
+<li onclick="mostrar('mural')">Mural</li>
+<li onclick="mostrar('segredo')">Segredo</li>
+</ul>
+
+</nav>
+
+<main>
+
+<section id="inicio" class="secao ativa">
+
+<h1 class="titulo-cards">
+VEJA NOSSO <span>CANTINHO</span>
+</h1>
+
+<div class="cards">
+
+<div class="card">
+<h2>Textos</h2>
+<p>
+Aqui ficam todas as mensagens e coisas que escrevo para você.
+Um cantinho especial com tudo que sinto por você ❤️
+</p>
+<button onclick="mostrar('textos')">Read more</button>
+</div>
+
+<div class="card">
+<h2>Mural</h2>
+<p>
+Nosso mural de fotos, momentos e lembranças juntos.
+Aqui vamos guardar nossas memórias.
+</p>
+<button onclick="mostrar('mural')">Read more</button>
+</div>
+
+<div class="card">
+<h2>Secreto</h2>
+<p>
+Uma área escondida que só você pode acessar.
+Tem algumas surpresas lá dentro.
+</p>
+<button onclick="mostrar('segredo')">Read more</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="textos" class="secao">
+<h2>Nossos textos</h2>
+
+<div id="listaTextos"></div>
+
+<div class="admin" style="display:none;">
+<textarea id="novoTexto" placeholder="Escreva algo para ela..."></textarea>
+<button onclick="salvarTexto()">Adicionar texto</button>
+</div>
+</section>
+
+<section id="mural" class="secao">
+<h2>Nossas fotos</h2>
+
+<div class="upload-area">
+<input type="file" id="upload" accept="image/*">
+</div>
+
+<div id="galeria"></div>
+</section>
+
+
+
+<audio id="musica" loop>
+<source src="musica1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="player" onclick="toggleMusica()">
+🎵
+</div>
+
+<section id="segredo" class="secao">
+<h2>Área secreta ❤️</h2>
+
+<div id="loginSegredo">
+<input type="password" id="senhaSegredo" placeholder="Digite a senha">
+<button onclick="abrirSegredo()">Entrar</button>
+</div>
+
+<div id="conteudoSegredo" class="segredo-box" style="display:none;">
+
+<h3>Mensagem secreta ❤️</h3>
+
+<p>
+Julia,
+
+Eu queria que você soubesse o quanto você é especial pra mim. Seu sorriso, seu jeito e a forma como você ilumina meus dias fazem tudo ficar melhor. Você é linda, incrível e tem um coração que eu admiro muito. Estar com você é uma das melhores coisas que já me aconteceram, e eu sou muito grata por ter você na minha vida.
+
+Esse site é só mais uma das maneiras que eu encontrei de demonstrar o quanto eu te amo e o quanto você é importante pra mim. Talvez seja simples, mas cada detalhe foi pensado com carinho, porque você merece algo feito especialmente pra você.
+
+E tem mais uma coisinha… volta aqui todo dia 2 de cada mês, tá? Sempre vai ter algo esperando por você aqui. 💖
+
+Com muito amor,
+de uma garota que tem muita sorte de ter você. 
+
+
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

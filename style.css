@@ -1,0 +1,470 @@
+:root{
+--cor-principal:#ff6b81;
+--cor-fundo:#fff0f4;
+--cor-texto:#333;
+--cor-branca:#ffffff;
+}
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:var(--cor-fundo);
+color:var(--cor-texto);
+overflow-x:hidden;
+}
+
+
+/* PAGINA DE ABERTURA ESTILO APP */
+
+#opening{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+background:linear-gradient(135deg,#1f2557,#2a2f6a);
+color:white;
+}
+
+.opening-content{
+text-align:center;
+z-index:2;
+}
+
+.opening-content h1{
+font-size:60px;
+letter-spacing:2px;
+}
+
+.opening-content h3{
+opacity:0.7;
+margin-bottom:10px;
+}
+
+.line{
+width:200px;
+height:4px;
+background:#3bd3c7;
+margin:15px auto 30px;
+border-radius:10px;
+}
+
+/* CONTADOR GRANDE */
+
+.contador-grande{
+display:flex;
+gap:30px;
+justify-content:center;
+margin-bottom:40px;
+}
+
+.contador-grande span{
+font-size:40px;
+font-weight:bold;
+}
+
+.contador-grande p{
+font-size:14px;
+opacity:0.7;
+}
+
+/* LOGIN */
+
+.login-box{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.login-box input{
+width:200px;
+padding:12px;
+border-radius:10px;
+border:2px solid rgba(255,255,255,0.3);
+background:transparent;
+color:white;
+}
+
+.login-box button{
+width:200px;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#6c63ff,#7d6cff);
+color:white;
+cursor:pointer;
+}
+
+/* CIRCULOS FUNDO */
+
+.circle{
+position:absolute;
+border:1px solid rgba(255,255,255,0.2);
+border-radius:50%;
+}
+
+.c1{
+width:400px;
+height:400px;
+left:10%;
+top:20%;
+}
+
+.c2{
+width:600px;
+height:600px;
+right:5%;
+top:10%;
+}
+
+.c3{
+width:200px;
+height:200px;
+right:20%;
+bottom:10%;
+}
+
+/* RESPONSIVO */
+
+@media (max-width:700px){
+
+.opening-content h1{
+font-size:40px;
+}
+
+.contador-grande{
+gap:15px;
+}
+
+.login-box input{
+width:150px;
+}
+
+}
+
+/* ABERTURA */
+
+#opening{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:var(--cor-principal);
+color:white;
+}
+
+#opening button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:white;
+box-shadow:0 3px 15px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav li{
+cursor:pointer;
+transition:0.2s;
+}
+
+nav li:hover{
+color:var(--cor-principal);
+}
+
+/* MENU MOBILE */
+
+.menu-btn{
+display:none;
+font-size:24px;
+cursor:pointer;
+}
+
+/* CONTEÚDO */
+
+main{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.secao{
+display:none;
+animation:fade 0.4s ease;
+}
+
+.secao.ativa{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1;}
+}
+
+/* CARDS */
+
+#listaTextos div{
+background:white;
+padding:18px;
+border-radius:12px;
+margin-top:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* INPUT */
+
+textarea,input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+button{
+margin-top:10px;
+padding:10px 15px;
+border:none;
+background:var(--cor-principal);
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+/* TITULO */
+
+.titulo-cards{
+text-align:center;
+margin-top:40px;
+font-size:40px;
+}
+
+.titulo-cards span{
+color:#ff6b81; /* COR DE DESTAQUE */
+}
+
+/* CARDS */
+
+.cards{
+display:flex;
+gap:40px;
+justify-content:center;
+flex-wrap:wrap;
+padding:40px;
+}
+
+.card{
+width:320px;
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.card p{
+opacity:0.8;
+line-height:1.6;
+}
+
+.card button{
+margin-top:20px;
+padding:12px 20px;
+border-radius:10px;
+border:2px solid #ff6b81;
+background:transparent;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card button:hover{
+background:#ff6b81;
+}
+
+.player{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#ff6b81;
+border-radius:50%;
+cursor:pointer;
+font-size:22px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+z-index:999;
+}
+/* GALERIA */
+
+#galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+#galeria img{
+width:100%;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+#galeria img:hover{
+transform:scale(1.05);
+}
+
+/* CAIXA DA AREA SECRETA */
+
+.segredo-box{
+max-width:600px;
+margin:40px auto;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+text-align:center;
+animation:fadeSegredo 0.6s ease;
+}
+
+.segredo-box h3{
+margin-bottom:20px;
+font-size:28px;
+}
+
+.segredo-box p{
+line-height:1.7;
+font-size:18px;
+opacity:0.9;
+}
+
+/* animação */
+
+@keyframes fadeSegredo{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+
+
+/* RESPONSIVO */
+
+@media (max-width:700px){
+
+.menu-btn{
+display:block;
+}
+
+nav ul{
+display:none;
+flex-direction:column;
+position:absolute;
+background:white;
+top:60px;
+right:20px;
+padding:15px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+nav ul.ativo{
+display:flex;
+}
+
+}
+
+
+#galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.foto-item {
+    overflow: hidden;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.foto-item:hover {
+    transform: scale(1.03);
+}
+
+.foto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-area{
+    display:flex;
+    justify-content:center;
+    margin:20px 0;
+}
+
+.botao-upload{
+    background: linear-gradient(135deg,#ff6ec7,#ff1493);
+    color:white;
+    padding:12px 24px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.botao-upload:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 16px rgba(0,0,0,0.2);
+}
